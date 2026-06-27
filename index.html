@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>财务管理知识库</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f5f5f5;color:#333;line-height:1.6}
+header{background:#2c3e50;color:white;padding:20px 40px;box-shadow:0 2px 8px rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header .header-left{flex:1;min-width:280px}
+header h1{font-size:24px;font-weight:500}
+header p{font-size:14px;opacity:0.9;margin-top:4px}
+header .search-box{flex:0 0 360px;display:flex;gap:8px;align-items:center}
+header .search-box input[type="text"]{flex:1;padding:10px 14px;border-radius:6px;border:none;font-size:14px;outline:none;color:#333}
+header .search-box button{padding:10px 18px;background:#3498db;color:white;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;transition:background 0.2s}
+header .search-box button:hover{background:#2980b9}
+.back-btn{background:#95a5a6;padding:8px 16px;border:none;color:white;border-radius:6px;cursor:pointer;font-size:13px;margin-bottom:16px}
+.back-btn:hover{background:#7f8c8d}
+.result-item{padding:20px;background:#f8f9fa;border-radius:8px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;border-left:4px solid transparent}
+.result-item:hover{background:#e8f4f8;border-left-color:#3498db}
+.result-item .result-title{font-size:15px;color:#2c3e50;font-weight:500;margin-bottom:6px}
+.result-item .result-meta{color:#666;font-size:13px;margin-bottom:6px}
+.result-item .result-snippet{color:#555;font-size:14px;line-height:1.6}
+.result-item .result-tag{display:inline-block;background:#3498db;color:white;padding:2px 8px;border-radius:4px;font-size:12px;margin-right:6px}
+.result-item .result-tag.kp-tag{background:#e67e22}
+.search-highlight{background:#fff3cd;padding:0 2px;font-weight:500}
+.detail-container{max-width:900px}
+.continue-btn{background:#27ae60;color:white;padding:10px 16px;border:none;border-radius:6px;cursor:pointer;font-size:13px;line-height:1.4;text-align:left;transition:background 0.2s;min-width:110px}
+.continue-btn:hover{background:#1e8449}
+.continue-btn.empty{background:#95a5a6;cursor:default}
+.continue-btn.empty:hover{background:#95a5a6}
+.continue-btn .btn-title{font-weight:600;font-size:13px;display:block;margin-bottom:2px}
+.continue-btn .btn-content{font-size:12px;opacity:0.9;display:block}
+.container{display:flex;max-width:1400px;margin:30px auto;gap:20px;padding:0 20px}
+.sidebar{flex:0 0 280px;background:white;border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.05);height:fit-content;position:sticky;top:20px}
+.sidebar h2{font-size:16px;color:#2c3e50;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #3498db}
+.chapter-list{list-style:none}
+.chapter-item{padding:12px 16px;margin-bottom:8px;background:#f8f9fa;border-radius:6px;cursor:pointer;transition:all 0.2s;border-left:3px solid transparent}
+.chapter-item:hover{background:#e8f4f8;border-left-color:#3498db}
+.chapter-item.active{background:#3498db;color:white;border-left-color:#2980b9}
+.chapter-item .order{font-size:13px;opacity:0.7}
+.chapter-item .name{font-size:15px;font-weight:500}
+.chapter-item .count{font-size:12px;opacity:0.7;margin-top:4px}
+.content{flex:1;background:white;border-radius:8px;padding:30px;box-shadow:0 2px 8px rgba(0,0,0,0.05);min-height:600px}
+.chapter-title{font-size:22px;color:#2c3e50;margin-bottom:8px;padding-bottom:12px;border-bottom:2px solid #eee}
+.chapter-meta{color:#666;font-size:14px;margin-bottom:24px}
+.section{margin-bottom:32px}
+.section-title{font-size:18px;color:#2c3e50;margin-bottom:16px;padding-left:12px;border-left:4px solid #3498db}
+.outline-list{list-style:none;padding-left:0}
+.outline-list li{padding:8px 16px;background:#f8f9fa;margin-bottom:8px;border-radius:4px;font-size:14px}
+.kp-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.kp-card{padding:20px;background:#f8f9fa;border-radius:8px;cursor:pointer;transition:all 0.2s;border:1px solid transparent}
+.kp-card:hover{background:#e8f4f8;border-color:#3498db}
+.kp-title{font-size:16px;font-weight:500;color:#2c3e50;margin-bottom:8px}
+.kp-meta{color:#666;font-size:13px}
+.kp-detail{background:#fff;padding:24px;border-radius:8px;margin-bottom:16px;border:1px solid #e8e8e8}
+.kp-detail-title{font-size:18px;color:#2c3e50;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #eee}
+.kp-content-block{margin-bottom:20px}
+.kp-content-block h4{font-size:15px;color:#2c3e50;margin-bottom:8px}
+.kp-content-block p{color:#555;font-size:14px;line-height:1.8}
+.question-card{background:#f8f9fa;padding:20px;border-radius:8px;margin-bottom:16px;border-left:4px solid #3498db}
+.question-header{font-size:14px;color:#666;margin-bottom:12px}
+.question-header .q-num{background:#3498db;color:white;padding:2px 8px;border-radius:4px;margin-right:8px;font-size:12px}
+.question-header .q-type{background:#95a5a6;color:white;padding:2px 8px;border-radius:4px;margin-right:8px;font-size:12px}
+.question-text{font-size:15px;color:#333;margin-bottom:16px;line-height:1.7}
+.options-list{list-style:none;margin-bottom:16px;padding:0}
+.options-list li{padding:12px 16px;margin-bottom:10px;background:white;border-radius:6px;font-size:14px;line-height:1.7;border:1px solid #e8eaed;transition:border-color 0.15s}
+.options-list li:hover{border-color:#c0c4cc}
+.options-list li strong{display:inline-block;min-width:22px;font-size:15px;color:#2980b9;margin-right:8px}
+.options-list li.correct{background:#d4edda;color:#155724;font-weight:500;border-color:#a3d9a5}
+.options-list li.correct strong{color:#155724}
+.answer-box{background:#fff3cd;padding:12px 16px;border-radius:4px;margin-top:12px;font-size:14px}
+.answer-box .label{color:#856404;font-weight:500}
+.explanation-box{background:#e8f4f8;padding:12px 16px;border-radius:4px;margin-top:8px;font-size:14px;color:#2c3e50}
+.loading{text-align:center;padding:60px 20px;color:#999;font-size:15px}
+.fav-btn{float:right;border:none;background:transparent;font-size:20px;cursor:pointer;padding:0 4px;line-height:1;transition:color 0.15s;color:#bbb}
+.fav-btn:hover{color:#95a5a6}
+.fav-btn.active{color:#f1c40f}
+.chapter-item .fav-count{font-size:12px;color:#95a5a6;margin-top:2px}
+.chapter-item .fav-count.has-fav{color:#e67e22}
+.favorites-item{padding:12px 16px;margin-top:8px;background:#fff9e6;border-radius:6px;cursor:pointer;transition:background 0.15s;border-left:3px solid #f1c40f}
+.favorites-item:hover{background:#fff2cc}
+.favorites-item .fi-name{font-size:15px;font-weight:500;color:#8b6914}
+.favorites-item .fi-count{font-size:12px;color:#95a5a6;margin-top:4px}
+.question-header{position:relative}
+.question-card-clickable{cursor:pointer;transition:box-shadow 0.15s,transform 0.15s}
+.question-card-clickable:hover{box-shadow:0 2px 8px rgba(0,0,0,0.1);transform:translateY(-1px)}
+.section-title-clickable{cursor:pointer;user-select:none;transition:background 0.15s}
+.section-title-clickable:hover{background:#f5f5f5}
+.section-arrow{display:inline-block;font-size:12px;color:#999;margin-right:6px;transition:transform 0.2s}
+.fav-section-collapsed .section-arrow{transform:rotate(-90deg)}
+.fav-section-collapsed .question-card{display:none}
+footer{text-align:center;padding:30px;color:#999;font-size:13px}
+@media(max-width:768px){.container{flex-direction:column;padding:0 15px}.sidebar{flex:none;position:static}.content{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+    <div class="header-left">
+        <h1>财务管理知识库</h1>
+        <p>按课程章节组织 · 共 4 章 · 304 道题目</p>
+    </div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索题目或知识点关键词..." />
+        <button id="searchBtn">搜索</button>
+    </div>
+    <button class="continue-btn" id="continueBtn">
+        <span class="btn-title">继续学习</span>
+        <span class="btn-content" id="continueBtnContent">暂无记录</span>
+    </button>
+</header>
+
+<div class="container">
+    <aside class="sidebar">
+        <h2>章节导航</h2>
+        <ul class="chapter-list" id="chapterList"></ul>
+    </aside>
+    <main class="content" id="content">
+        <div class="loading">正在加载数据...</div>
+    </main>
+</div>
+
+<footer>财务管理知识库 · 共 4 章 304 题</footer>
+
+<script src="data/knowledge_data.js"></script>
+<script>
+// ============================================================
+// 数据修复：解决两个问题
+// 1. 选项A被当成题干内容 - 需要从question末尾提取并加入options
+// 2. explanation是下一题的题干 - 删除并改为三个空字段
+// ============================================================
+(function fixKnowledgeData(){
+    if (typeof KNOWLEDGE === 'undefined') return;
+    var totalQ = 0, fixedOpt = 0, fixedExp = 0, filledKP = 0, kwMatched = 0;
+
+    // ========================================
+    // 选项修复工具函数
+    // ========================================
+    var LETTERS = 'ABCDE';
+
+    // 在text中查找第一个比current_label大的选项标签
+    function findNextLabel(text, currentLabel){
+        var splitPos = text.length;
+        var foundLetter = null;
+        for (var i = 0; i < LETTERS.length; i++){
+            var letter = LETTERS[i];
+            if (letter <= currentLabel) continue;
+            var pos1 = text.search(new RegExp('\\s*' + letter + '\\s*、\\s*\\(' + letter + '\\)'));
+            var pos2 = text.search(new RegExp('\\s*\\(' + letter + '\\)'));
+            var pos3 = text.search(letter + '\\s*、');
+            var thisPos = -1;
+            if (pos1 >= 0) thisPos = pos1;
+            else if (pos2 >= 0 && pos2 > 3) thisPos = pos2;
+            else if (pos3 >= 0 && pos3 > 3) thisPos = pos3;
+            if (thisPos >= 0 && thisPos < splitPos){
+                splitPos = thisPos;
+                foundLetter = letter;
+            }
+        }
+        if (foundLetter !== null && splitPos < text.length - 2){
+            return { pos: splitPos, letter: foundLetter };
+        }
+        return null;
+    }
+
+    // 清理选项text中的残留内容
+    function cleanOptionText(text){
+        if (!text) return text;
+        text = text.replace(/\s*\d+\s*【[\s\S]*$/, '');
+        text = text.replace(/\s*答案.*$/, '');
+        text = text.replace(/\s*#+$/, '');
+        return text.trim();
+    }
+
+    // 从text中按start_letter开始提取多个选项
+    function extractOptionsFromText(text, startLetter){
+        var options = [];
+        var remaining = text;
+        var currentLetter = startLetter;
+        while (remaining){
+            var pattern = '^' + currentLetter + '\\s*、\\s*\\(' + currentLetter + '\\)\\s*|' +
+                         '^' + currentLetter + '\\s*、\\s*|' +
+                         '^\\(' + currentLetter + '\\)\\s*';
+            var nm = remaining.match(new RegExp(pattern, 'i'));
+            if (!nm) break;
+            remaining = remaining.substring(nm[0].length);
+            var nextSplit = remaining.length;
+            var nextLetter = null;
+            for (var j = 0; j < LETTERS.length; j++){
+                var let2 = LETTERS[j];
+                if (let2 <= currentLetter) continue;
+                var p = remaining.search(new RegExp(
+                    '\\s*' + let2 + '\\s*、\\s*\\(' + let2 + '\\)|' +
+                    '\\s*' + let2 + '\\s*、\\s*|' +
+                    '\\s*\\(' + let2 + '\\)\\s*'
+                ));
+                if (p >= 0 && p < nextSplit){
+                    nextSplit = p;
+                    nextLetter = let2;
+                }
+            }
+            var content = remaining.substring(0, nextSplit).trim();
+            content = cleanOptionText(content);
+            if (content){
+                options.push({ label: currentLetter, text: content });
+            }
+            remaining = remaining.substring(nextSplit).trim();
+            currentLetter = nextLetter;
+            if (!currentLetter) break;
+        }
+        return options;
+    }
+
+    // 合并两个选项数组（按label去重，优先保留text较长的）
+    function mergeOptions(opts1, opts2){
+        var merged = [];
+        var usedLabels = {};
+        var allOpts = opts1.concat(opts2);
+        for (var k = 0; k < allOpts.length; k++){
+            var opt = allOpts[k];
+            var label = opt.label || '';
+            if (label && !usedLabels[label]){
+                merged.push(opt);
+                usedLabels[label] = merged.length - 1;
+            } else if (label && usedLabels[label] !== undefined){
+                var idx = usedLabels[label];
+                if ((merged[idx].text || '').length < (opt.text || '').length){
+                    merged[idx] = opt;
+                }
+            }
+        }
+        merged.sort(function(a, b){ return (a.label || '') > (b.label || '') ? 1 : -1; });
+        return merged;
+    }
+
+    // 关键词 -> 知识点 的映射表（按优先级排序，先匹配更具体的）
+    var keywordMap = [
+        // 第4章 利润分配管理
+        { kw: ['股票回购', '回购股票'], kp: '股票回购' },
+        { kw: ['剩余股利'], kp: '剩余股利政策' },
+        { kw: ['股票分割', '股票市价较高', '降低公司股票价格', '降低股价'], kp: '股票分割' },
+        { kw: ['股票股利', '送股', '转增', '公积金形成股本'], kp: '股票股利' },
+        { kw: ['现金股利'], kp: '现金股利' },
+        { kw: ['配股', '增发新股', '增发'], kp: '股权再融资' },
+        { kw: ['股利政策', '股利支付率', '低股利', '高股利'], kp: '股利政策' },
+        { kw: ['差别税收', '税差', '税收理论'], kp: '差别税收理论' },
+        { kw: ['信号传递', '信号理论'], kp: '信号传递理论' },
+        { kw: ['代理', '委托代理'], kp: '代理理论' },
+        { kw: ['股利', '分红', '派现'], kp: '股利与利润分配' },
+
+        // 第3章 投资管理
+        { kw: ['获利指数', '利润指数'], kp: '获利指数' },
+        { kw: ['回收期'], kp: '投资回收期' },
+        { kw: ['内部收益率', '内部报酬率', 'IRR'], kp: '内部收益率' },
+        { kw: ['净现值', 'NPV'], kp: '净现值' },
+        { kw: ['折现率', '贴现率'], kp: '折现率' },
+        { kw: ['现金净流量', '现金流入', '现金流出', '经营现金', '营业现金'], kp: '现金流量' },
+        { kw: ['残值'], kp: '残值与终结现金流量' },
+        { kw: ['折旧'], kp: '折旧与抵税' },
+        { kw: ['所得税', '税率', '税负'], kp: '所得税与现金流量' },
+        { kw: ['营运资本', '流动资金'], kp: '营运资本管理' },
+        { kw: ['项目投资', '投资项目', '项目计算期'], kp: '项目投资' },
+        { kw: ['固定资产', '设备', '投资规模'], kp: '固定资产投资' },
+        { kw: ['投资决策', '投资方案'], kp: '投资决策' },
+
+        // 第2章 筹资管理
+        { kw: ['租赁', '融资租赁', '经营租赁', '杠杆租赁'], kp: '租赁融资' },
+        { kw: ['补偿性余额', '周转信贷', '信贷额度', '承诺费'], kp: '短期借款与信用条件' },
+        { kw: ['长期借款', '银行借款', '贷款'], kp: '长期借款' },
+        { kw: ['普通股', '发行股票', '股票上市', 'IPO', '首发', '创业板'], kp: '普通股筹资' },
+        { kw: ['优先股'], kp: '优先股筹资' },
+        { kw: ['债券', '发行债券', '公司债'], kp: '债券筹资' },
+        { kw: ['留存收益', '留存利润', '内部积累'], kp: '留存收益筹资' },
+        { kw: ['商业信用', '应付账款', '应付票据', '预收账款'], kp: '商业信用' },
+        { kw: ['资本结构'], kp: '资本结构' },
+        { kw: ['经营杠杆', '经营风险', '销售量变动', '每股收益变动率'], kp: '经营杠杆' },
+        { kw: ['财务杠杆', '财务风险', '每股收益', '不能偿还到期债务', '债务偿还'], kp: '财务杠杆' },
+        { kw: ['总杠杆', '复合杠杆'], kp: '总杠杆' },
+        { kw: ['加权平均', '综合资本成本', '边际资本成本'], kp: '加权平均资本成本' },
+        { kw: ['资本成本', '资金成本'], kp: '资本成本' },
+        { kw: ['现金持有', '现金动机', '交易动机', '预防动机', '投机动机'], kp: '现金管理' },
+        { kw: ['筹资'], kp: '筹资管理' },
+
+        // 第1章 财务管理基础
+        { kw: ['有效市场假说', '有效市场', '市场效率', '证券的有关信息'], kp: '有效市场假说' },
+        { kw: ['标准离差率', '标准离差', '标准差', '方差', '相关系数'], kp: '风险衡量' },
+        { kw: ['预期收益率', '期望收益率', '投资收益', '收益率'], kp: '预期收益率与风险' },
+        { kw: ['资本资产定价', 'CAPM', '风险溢价'], kp: '资本资产定价模型' },
+        { kw: ['系统风险', '不可分散风险', '市场风险'], kp: '系统风险' },
+        { kw: ['非系统风险', '可分散风险', '特有风险', '个别风险', '风险分散', '证券组合', '股票组合'], kp: '非系统风险' },
+        { kw: ['β系数', '贝塔系数'], kp: 'β系数' },
+        { kw: ['复利终值', '复利现值', '(F/P', '(P/F', '单利'], kp: '复利终值与现值' },
+        { kw: ['年金终值', '年金现值', '(F/A', '(P/A', '偿债基金', '资本回收', '每期期末等额收付', '可以计算出确切结果'], kp: '年金' },
+        { kw: ['货币时间价值', '时间价值', '计息期'], kp: '货币时间价值' },
+        { kw: ['利率', '利息率', '名义利率', '实际利率'], kp: '利率与利息' },
+        { kw: ['金融市场', '资本市场', '股票市场', '债券市场', '有价证券市场'], kp: '金融市场环境' },
+        { kw: ['代理问题', '代理成本', '利益冲突', '股东与经理', '股东与债权人', '利益相关者'], kp: '代理问题与利益冲突' },
+        { kw: ['股东财富最大化', '股东价值最大化', '股东权益'], kp: '股东财富最大化' },
+        { kw: ['利润最大化', '每股收益最大化'], kp: '利润最大化' },
+        { kw: ['财务管理目标', '理财目标'], kp: '财务管理目标' },
+        { kw: ['财务管理概述', '财务管理客体', '财务管理主体', '什么是财务管理', '合伙企业', '公司特点', '财务活动', '资产负债表模式'], kp: '财务管理概述' },
+        { kw: ['营运资本', '营运资金', '流动资产', '流动负债'], kp: '营运资本管理' },
+        { kw: ['公司价值', '企业价值', '全部资产', '市场价值'], kp: '公司价值评估' },
+        { kw: ['筹资', '融资', '取得资本', '资本成本', '资本结构', '筹措资本'], kp: '筹资管理概述' },
+        { kw: ['投资', '投向', '投资管理', '实物资产', '投放资本'], kp: '投资管理概述' },
+        { kw: ['股利政策', '利润分配', '利润如何在发放股利'], kp: '股利分配' },
+        { kw: ['财务经理', '财务管理研究'], kp: '财务管理主体与职责' },
+        { kw: ['股东', '股权', '索取权'], kp: '股东权益与收益分配' },
+        { kw: ['财务管理', '理财'], kp: '财务管理' }
+    ];
+
+    // 根据关键词匹配知识点
+    function matchKPByKeyword(text) {
+        if (!text) return '';
+        // 清理题干前缀，便于关键词匹配
+        var cleaned = text.replace(/【[^】]+】/g, '').replace(/^答案解析[:：]/, '').replace(/^答案[:：]/, '');
+        var matched = [];
+        for (var i = 0; i < keywordMap.length; i++) {
+            var item = keywordMap[i];
+            for (var j = 0; j < item.kw.length; j++) {
+                if (cleaned.indexOf(item.kw[j]) !== -1) {
+                    if (matched.indexOf(item.kp) === -1) {
+                        matched.push(item.kp);
+                    }
+                    break;
+                }
+            }
+            if (matched.length >= 3) break;
+        }
+        return matched.join('、');
+    }
+
+    for (var c = 0; c < KNOWLEDGE.chapters.length; c++) {
+        var chapter = KNOWLEDGE.chapters[c];
+        if (!chapter.questions) continue;
+
+        // 构建: 题目编号 -> 知识点标题 的映射（跳过"其他知识点"条目）
+        var qIndexToKP = {};
+        if (chapter.knowledge_points) {
+            for (var k = 0; k < chapter.knowledge_points.length; k++) {
+                var kp = chapter.knowledge_points[k];
+                var kpTitle = kp.title || kp.name;
+                if (!kpTitle || kpTitle.indexOf('其他') !== -1) continue; // 跳过"其他知识点"
+                if (kp.related_questions) {
+                    for (var r = 0; r < kp.related_questions.length; r++) {
+                        var qNum = kp.related_questions[r];
+                        if (!qIndexToKP[qNum]) qIndexToKP[qNum] = [];
+                        qIndexToKP[qNum].push(kpTitle);
+                    }
+                }
+            }
+        }
+
+        for (var i = 0; i < chapter.questions.length; i++) {
+            var q = chapter.questions[i];
+            totalQ++;
+            var qText = q.question || '';
+            var options = q.options || [];
+            var qNum = i + 1;
+
+            // === 修复1: 从题干和options数组中提取/清理选项 ===
+            var wasFixed = false;
+            var extractedOpts = null;
+            var optPattern2 = /([A-E])\s*[、\.）)]\s*\(?\1\)?\s*/;
+            var optMatch2 = optPattern2.exec(qText);
+
+            // 第一步：从题干中提取选项（如果存在）
+            if (optMatch2) {
+                var extractedLetter = optMatch2[1];
+                var qtextBefore = qText.substring(0, optMatch2.index).trim();
+                var qtextAfter = qText.substring(optMatch2.index);
+                var extractedOptsRaw = extractOptionsFromText(qtextAfter, extractedLetter);
+                if (extractedOptsRaw && extractedOptsRaw.length > 0) {
+                    extractedOpts = extractedOptsRaw;
+                    q.question = qtextBefore;
+                    wasFixed = true;
+                }
+            }
+
+            // 第二步：从options数组的text中清理和拆分选项
+            if (options && options.length > 0) {
+                for (var oi = 0; oi < options.length; oi++) {
+                    var optX = options[oi];
+                    var optTextX = optX.text || '';
+                    var optLabelX = optX.label || '';
+                    var nextInfo = findNextLabel(optTextX, optLabelX);
+                    if (nextInfo) {
+                        optX.text = optTextX.substring(0, nextInfo.pos).trim();
+                        var restText = optTextX.substring(nextInfo.pos).trim();
+                        var extractedParts = extractOptionsFromText(restText, nextInfo.letter);
+                        if (extractedParts && extractedParts.length > 0) {
+                            var insertPos = oi + 1;
+                            for (var pi = 0; pi < extractedParts.length; pi++) {
+                                var existingIdx = -1;
+                                for (var si = insertPos; si < options.length; si++) {
+                                    if (options[si].label === extractedParts[pi].label) {
+                                        existingIdx = si;
+                                        break;
+                                    }
+                                }
+                                if (existingIdx < 0) {
+                                    options.splice(insertPos, 0, { label: extractedParts[pi].label, text: extractedParts[pi].text });
+                                }
+                                insertPos++;
+                            }
+                            wasFixed = true;
+                        }
+                    }
+                    // 清理残留
+                    if (optX.text) {
+                        var cleaned = cleanOptionText(optX.text);
+                        if (cleaned !== optX.text) {
+                            optX.text = cleaned;
+                            wasFixed = true;
+                        }
+                    }
+                }
+            }
+
+            // 第三步：合并题干提取的选项和清理后的options数组
+            // 题干提取的优先，原始options中的其他label保留
+            if (extractedOpts && extractedOpts.length > 0) {
+                var finalOptions = [];
+                var seenLabels = {};
+                // 先加题干提取的
+                for (var ei = 0; ei < extractedOpts.length; ei++) {
+                    if (!seenLabels[extractedOpts[ei].label]) {
+                        finalOptions.push(extractedOpts[ei]);
+                        seenLabels[extractedOpts[ei].label] = true;
+                    }
+                }
+                // 再加原始options中未被题干覆盖的
+                if (options && options.length > 0) {
+                    for (var oi = 0; oi < options.length; oi++) {
+                        var optLbl = options[oi].label;
+                        if (optLbl && !seenLabels[optLbl]) {
+                            finalOptions.push(options[oi]);
+                            seenLabels[optLbl] = true;
+                        }
+                    }
+                }
+                // 按字母排序
+                finalOptions.sort(function(a, b) {
+                    return (a.label || '') > (b.label || '') ? 1 : -1;
+                });
+                options = finalOptions;
+                q.options = options;
+            } else {
+                // 没有从题干提取选项，但修复2/3可能修改了options
+                if (wasFixed) {
+                    q.options = options;
+                }
+            }
+            if (wasFixed) fixedOpt++;
+
+            // === 修复4: 删除旧 explanation 字段 ===
+            if ('explanation' in q) {
+                delete q.explanation;
+                fixedExp++;
+            }
+
+            // === 修复5: 填充考查知识点
+            // 策略:
+            // 1) 如果该题目编号在相关知识点中有（且非"其他知识点"），用原知识点
+            // 2) 否则（原来就是其他知识点 或 没有），用关键词匹配
+            var kpNames = qIndexToKP[qNum];
+            var kpText = '';
+            if (kpNames && kpNames.length > 0) {
+                // 原已有正确知识点，保留
+                kpText = kpNames.join('、');
+            } else {
+                // 原先是"其他知识点"或没有，用关键词匹配
+                kpText = matchKPByKeyword(qText);
+                if (kpText) kwMatched++;
+            }
+            q.knowledge_point = kpText;
+
+            // 删除不再需要的字段
+            delete q.ppt_location;
+            delete q.textbook_location;
+
+            if (kpText) filledKP++;
+        }
+    }
+
+    console.log('数据修复完成: 共' + totalQ + '题, 修复选项:' + fixedOpt + '题, 清理explanation:' + fixedExp + '题, 有知识点:' + filledKP + '题(其中关键词覆盖:' + kwMatched + '题)');
+})();
+
+// ============================================================
+// 搜索功能
+// ============================================================
+function escapeRegExp(str){
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function highlightKeyword(text, keyword){
+    if (!keyword || !text) return text;
+    var re = new RegExp(escapeRegExp(keyword), 'gi');
+    return text.replace(re, '<span class="search-highlight">$&</span>');
+}
+
+function searchKnowledge(keyword){
+    if (!keyword) return { questions: [], knowledge_points: [] };
+    var kw = keyword.trim().toLowerCase();
+    if (!kw) return { questions: [], knowledge_points: [] };
+
+    var result = { questions: [], knowledge_points: [] };
+    var chapters = KNOWLEDGE.chapters;
+
+    // 搜索知识点标题
+    for (var ci = 0; ci < chapters.length; ci++) {
+        var ch = chapters[ci];
+        if (!ch.knowledge_points) continue;
+        for (var ki = 0; ki < ch.knowledge_points.length; ki++) {
+            var kp = ch.knowledge_points[ki];
+            if (kp.title && kp.title.toLowerCase().indexOf(kw) !== -1) {
+                result.knowledge_points.push({
+                    chapter_idx: ci,
+                    chapter_name: ch.name,
+                    chapter_order: ch.order || (ci + 1),
+                    kp_idx: ki,
+                    title: kp.title,
+                    related_count: kp.related_questions ? kp.related_questions.length : 0
+                });
+            }
+        }
+    }
+
+    // 搜索题目（题干 + 考查知识点字段 + 选项文本）
+    for (var ci = 0; ci < chapters.length; ci++) {
+        var ch = chapters[ci];
+        if (!ch.questions) continue;
+        for (var qi = 0; qi < ch.questions.length; qi++) {
+            var q = ch.questions[qi];
+            var matchText = (q.question || '') + ' ' + (q.knowledge_point || '');
+            if (q.options && q.options.length > 0) {
+                for (var oi = 0; oi < q.options.length; oi++) {
+                    matchText += ' ' + (q.options[oi].text || '');
+                }
+            }
+            if (matchText.toLowerCase().indexOf(kw) !== -1) {
+                result.questions.push({
+                    chapter_idx: ci,
+                    chapter_name: ch.name,
+                    chapter_order: ch.order || (ci + 1),
+                    question_idx: qi,
+                    question_number: q.question_number || '',
+                    question_type: q.question_type || '题目',
+                    question: q.question || '',
+                    knowledge_point: q.knowledge_point || ''
+                });
+            }
+        }
+    }
+
+    return result;
+}
+
+function renderSearchResults(keyword, result){
+    var content = document.getElementById('content');
+    var totalKp = result.knowledge_points.length;
+    var totalQ = result.questions.length;
+    var total = totalKp + totalQ;
+
+    var html = '';
+    html += '<button class="back-btn" onclick="renderChapterList();clearActiveChapter();">← 返回知识库首页</button>';
+    html += '<h2 class="chapter-title">搜索结果：' + keyword + '</h2>';
+    html += '<div class="chapter-meta">共找到 ' + total + ' 条结果（知识点 ' + totalKp + ' 条 · 题目 ' + totalQ + ' 道）</div>';
+
+    // 如果只有一条结果，直接跳转到详情
+    if (total === 1) {
+        if (totalQ === 1) {
+            var qr = result.questions[0];
+            renderQuestionDetail(qr.chapter_idx, qr.question_idx);
+            return;
+        }
+        if (totalKp === 1) {
+            var kpr = result.knowledge_points[0];
+            renderKpDetailFromSearch(kpr.chapter_idx, kpr.kp_idx);
+            return;
+        }
+    }
+
+    // 知识点结果
+    if (totalKp > 0) {
+        html += '<div class="section"><h3 class="section-title">匹配知识点（' + totalKp + '）</h3>';
+        for (var i = 0; i < totalKp; i++) {
+            var kpr = result.knowledge_points[i];
+            html += '<div class="result-item" onclick="renderKpDetailFromSearch(' + kpr.chapter_idx + ',' + kpr.kp_idx + ')">'
+                + '<div class="result-title">'
+                + '<span class="result-tag kp-tag">知识点</span>'
+                + highlightKeyword(kpr.title, keyword)
+                + '</div>'
+                + '<div class="result-meta">第' + kpr.chapter_order + '章 · ' + kpr.chapter_name + ' · 关联 ' + kpr.related_count + ' 道题目</div>'
+                + '</div>';
+        }
+        html += '</div>';
+    }
+
+    // 题目结果
+    if (totalQ > 0) {
+        html += '<div class="section"><h3 class="section-title">匹配题目（' + totalQ + '）</h3>';
+        for (var i = 0; i < totalQ; i++) {
+            var qr = result.questions[i];
+            var snippet = qr.question.length > 80 ? qr.question.substring(0, 80) + '...' : qr.question;
+            html += '<div class="result-item" onclick="renderQuestionDetail(' + qr.chapter_idx + ',' + qr.question_idx + ')">'
+                + '<div class="result-title">'
+                + '<span class="result-tag">第' + qr.chapter_order + '章 · 第' + qr.question_number + '题</span>'
+                + (qr.question_type || '')
+                + '</div>'
+                + '<div class="result-snippet">' + highlightKeyword(snippet, keyword) + '</div>'
+                + '<div class="result-meta" style="margin-top:6px"><strong>考查知识点：</strong>' + highlightKeyword(qr.knowledge_point, keyword) + '</div>'
+                + '</div>';
+        }
+        html += '</div>';
+    }
+
+    if (total === 0) {
+        html += '<div class="loading">没有找到匹配的内容。换个关键词试试？</div>';
+    }
+
+    content.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearActiveChapter(){
+    var list = document.querySelectorAll('.chapter-item');
+    for (var i = 0; i < list.length; i++) list[i].classList.remove('active');
+}
+
+function renderQuestionDetail(chapterIdx, questionIdx){
+    var ch = KNOWLEDGE.chapters[chapterIdx];
+    var q = ch.questions[questionIdx];
+    var content = document.getElementById('content');
+    var order = ch.order || (chapterIdx + 1);
+
+    var html = '';
+    html += '<button class="back-btn" onclick="renderChapterList();clearActiveChapter();">← 返回知识库首页</button>';
+    html += '<div class="detail-container">';
+    html += '<h2 class="chapter-title">第' + order + '章 · ' + ch.name + ' · 第' + (q.question_number || '') + '题</h2>';
+    html += '<div class="chapter-meta">题目详情</div>';
+    html += renderQuestion(q, chapterIdx, questionIdx);
+    html += '</div>';
+
+    content.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    saveLearningRecord({ type: 'question', chapter_idx: chapterIdx, question_idx: questionIdx });
+}
+
+function renderKpDetailFromSearch(chapterIdx, kpIdx){
+    var ch = KNOWLEDGE.chapters[chapterIdx];
+    var kp = ch.knowledge_points[kpIdx];
+    var content = document.getElementById('content');
+    var order = ch.order || (chapterIdx + 1);
+
+    var html = '';
+    html += '<button class="back-btn" onclick="renderChapterList();clearActiveChapter();">← 返回知识库首页</button>';
+    html += '<h2 class="chapter-title">第' + order + '章 · ' + ch.name + ' · ' + kp.title + '</h2>';
+    html += '<div class="chapter-meta">知识点详情 · 关联 ' + (kp.related_questions ? kp.related_questions.length : 0) + ' 道题目</div>';
+
+    html += '<div class="kp-detail">'
+        + '<div class="kp-detail-title">' + kp.title + '</div>';
+
+    if (kp.ppt_content) {
+        html += '<div class="kp-content-block"><h4>课件内容</h4><p>' + kp.ppt_content + '</p></div>';
+    }
+
+    if (kp.related_questions && kp.related_questions.length > 0) {
+        html += '<div class="kp-content-block"><h4>关联题目（共 ' + kp.related_questions.length + ' 道）</h4></div>';
+        for (var i = 0; i < kp.related_questions.length; i++) {
+            var qn = kp.related_questions[i];
+            for (var j = 0; j < ch.questions.length; j++) {
+                if (ch.questions[j].question_number === qn) {
+                    html += renderQuestion(ch.questions[j], chapterIdx, j);
+                    break;
+                }
+            }
+        }
+    }
+
+    html += '</div>';
+    content.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function doSearch(){
+    var input = document.getElementById('searchInput');
+    if (!input) return;
+    var keyword = input.value.trim();
+    if (!keyword) {
+        alert('请输入搜索关键词');
+        return;
+    }
+    var result = searchKnowledge(keyword);
+    renderSearchResults(keyword, result);
+}
+
+// ============================================================
+// 继续学习功能 - localStorage 保存/恢复
+// ============================================================
+var LS_KEY = 'knowledge_learning_position';
+
+function saveLearningRecord(record){
+    try {
+        record.timestamp = Date.now();
+        localStorage.setItem(LS_KEY, JSON.stringify(record));
+        updateContinueButton();
+    } catch(e){}
+}
+
+function loadLearningRecord(){
+    try {
+        var raw = localStorage.getItem(LS_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch(e){ return null; }
+}
+
+function getChapterInfo(idx){
+    var ch = KNOWLEDGE.chapters[idx];
+    if (!ch) return null;
+    return { order: ch.order || (idx + 1), name: ch.name };
+}
+
+function formatRecordContent(record){
+    if (!record || record.type !== 'question') return '暂无记录';
+    var ch = KNOWLEDGE.chapters[record.chapter_idx];
+    if (!ch || !ch.questions || !ch.questions[record.question_idx]) return '暂无记录';
+    var order = ch.order || (record.chapter_idx + 1);
+    var qNum = ch.questions[record.question_idx].question_number;
+    return '第' + qNum + '题（第' + order + '章）';
+}
+
+function updateContinueButton(){
+    var btn = document.getElementById('continueBtn');
+    var content = document.getElementById('continueBtnContent');
+    if (!btn || !content) return;
+    var rec = loadLearningRecord();
+    var txt = formatRecordContent(rec);
+    if (txt === '暂无记录') {
+        content.innerText = '暂无记录';
+        btn.classList.add('empty');
+    } else {
+        content.innerText = txt;
+        btn.classList.remove('empty');
+    }
+}
+
+function resumeLearning(){
+    var rec = loadLearningRecord();
+    if (!rec || rec.type !== 'question') {
+        alert('暂无可恢复的学习记录');
+        return;
+    }
+
+    var chIdx = rec.chapter_idx;
+    var qIdx = rec.question_idx;
+    var ch = KNOWLEDGE.chapters[chIdx];
+    if (!ch || !ch.questions || !ch.questions[qIdx]) {
+        alert('暂无可恢复的学习记录');
+        return;
+    }
+
+    renderChapter(chIdx);
+    setTimeout(function(){
+        var target = document.getElementById('question-' + chIdx + '-' + qIdx);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.style.boxShadow = '0 0 0 3px #e74c3c';
+            setTimeout(function(){
+                target.style.boxShadow = '';
+            }, 2000);
+        }
+    }, 100);
+}
+
+// ============================================================
+// 收藏夹功能 - localStorage 保存题目收藏
+// ============================================================
+var FAV_KEY = 'knowledge_favorites';
+
+function getFavorites(){
+    try {
+        var raw = localStorage.getItem(FAV_KEY);
+        if (!raw) return {};
+        var obj = JSON.parse(raw);
+        return (typeof obj === 'object' && obj !== null) ? obj : {};
+    } catch(e){ return {}; }
+}
+
+function saveFavorites(fav){
+    try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(fav));
+    } catch(e){}
+}
+
+function getFavKey(chapterIdx, questionIdx){
+    return 'c' + chapterIdx + '_q' + questionIdx;
+}
+
+function isFavorite(chapterIdx, questionIdx){
+    var fav = getFavorites();
+    return !!fav[getFavKey(chapterIdx, questionIdx)];
+}
+
+function toggleFavorite(chapterIdx, questionIdx){
+    var fav = getFavorites();
+    var key = getFavKey(chapterIdx, questionIdx);
+    if (fav[key]) {
+        delete fav[key];
+    } else {
+        fav[key] = true;
+    }
+    saveFavorites(fav);
+    refreshAllFavUI();
+}
+
+function countFavoritesByChapter(chapterIdx){
+    var fav = getFavorites();
+    var ch = KNOWLEDGE.chapters[chapterIdx];
+    if (!ch || !ch.questions) return 0;
+    var count = 0;
+    for (var i = 0; i < ch.questions.length; i++) {
+        if (fav[getFavKey(chapterIdx, i)]) count++;
+    }
+    return count;
+}
+
+function getTotalFavoritesCount(){
+    var fav = getFavorites();
+    var count = 0;
+    for (var k in fav) if (fav[k]) count++;
+    return count;
+}
+
+function renderFavButton(chapterIdx, questionIdx){
+    var active = isFavorite(chapterIdx, questionIdx);
+    var color = active ? '#f1c40f' : '#bbb';
+    return '<button class="fav-btn' + (active ? ' active' : '') + '"'
+        + ' style="color:' + color + '"'
+        + ' onclick="toggleFavorite(' + chapterIdx + ',' + questionIdx + ');event.stopPropagation();return false;"'
+        + ' title="' + (active ? '取消收藏' : '收藏本题') + '">★</button>';
+}
+
+function refreshAllFavUI(){
+    // 更新当前页面所有收藏按钮状态
+    var btns = document.querySelectorAll('.fav-btn');
+    for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i];
+        var match = btn.getAttribute('onclick');
+        if (!match) continue;
+        var m = match.match(/toggleFavorite\((\d+),(\d+)\)/);
+        if (m) {
+            var active = isFavorite(parseInt(m[1], 10), parseInt(m[2], 10));
+            if (active) {
+                btn.classList.add('active');
+                btn.style.color = '#f1c40f';
+            } else {
+                btn.classList.remove('active');
+                btn.style.color = '#bbb';
+            }
+        }
+    }
+
+    // 更新左侧章节导航的收藏数量（如果存在）
+    var favCounts = document.querySelectorAll('.chapter-item .fav-count');
+    for (var j = 0; j < favCounts.length; j++) {
+        var el = favCounts[j];
+        var ci = el.getAttribute('data-chapter');
+        if (ci !== null && ci !== undefined) {
+            var cc = countFavoritesByChapter(parseInt(ci, 10));
+            if (cc > 0) {
+                el.innerHTML = '⭐ 已收藏 ' + cc + ' 题';
+                el.classList.add('has-fav');
+            } else {
+                el.innerHTML = '';
+                el.classList.remove('has-fav');
+            }
+        }
+    }
+
+    // 更新收藏夹入口数量
+    var fi = document.getElementById('favoritesEntry');
+    if (fi) {
+        var total = getTotalFavoritesCount();
+        fi.querySelector('.fi-count').innerText = '共 ' + total + ' 题';
+    }
+}
+
+function renderFavoritesPage(){
+    var content = document.getElementById('content');
+    var html = '';
+    html += '<h2 class="chapter-title">⭐ 收藏夹</h2>';
+
+    var chapters = KNOWLEDGE.chapters;
+    var total = 0;
+    var chapterCounts = [];
+    for (var ci = 0; ci < chapters.length; ci++) {
+        var cc = countFavoritesByChapter(ci);
+        chapterCounts.push(cc);
+        total += cc;
+    }
+
+    html += '<div class="chapter-meta">共 ' + total + ' 道收藏题目（按章节分类）</div>';
+
+    if (total === 0) {
+        html += '<div class="loading">还没有收藏任何题目。点击题目右上角的⭐按钮即可收藏。</div>';
+    } else {
+        for (var ci = 0; ci < chapters.length; ci++) {
+            if (chapterCounts[ci] === 0) continue;
+            var ch = chapters[ci];
+            var order = ch.order || (ci + 1);
+            var sectionId = 'fav-section-' + ci;
+            html += '<div class="section fav-section" id="' + sectionId + '">';
+            html += '<h3 class="section-title section-title-clickable" onclick="toggleFavSection(\'' + sectionId + '\')">';
+            html += '<span class="section-arrow">▼</span>';
+            html += '第' + order + '章 · ' + ch.name + '（' + chapterCounts[ci] + '）';
+            html += '</h3>';
+            for (var qi = 0; qi < ch.questions.length; qi++) {
+                if (isFavorite(ci, qi)) {
+                    html += renderQuestion(ch.questions[qi], ci, qi);
+                }
+            }
+            html += '</div>';
+        }
+    }
+
+    content.innerHTML = html;
+
+    // 清除章节导航的高亮
+    var items = document.querySelectorAll('.chapter-item');
+    for (var j = 0; j < items.length; j++) items[j].classList.remove('active');
+    var favEntry = document.getElementById('favoritesEntry');
+    if (favEntry) favEntry.classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleFavSection(sectionId){
+    var section = document.getElementById(sectionId);
+    if (!section) return;
+    section.classList.toggle('fav-section-collapsed');
+    var arrow = section.querySelector('.section-arrow');
+    if (arrow) {
+        arrow.innerText = section.classList.contains('fav-section-collapsed') ? '▶' : '▼';
+    }
+}
+
+// ============================================================
+// 渲染逻辑
+// ============================================================
+function renderChapterList(){
+    var list = document.getElementById('chapterList');
+    var chapters = KNOWLEDGE.chapters;
+    var html = '';
+    for (var i = 0; i < chapters.length; i++) {
+        var ch = chapters[i];
+        var order = ch.order || (i + 1);
+        var kpN = ch.knowledge_points ? ch.knowledge_points.length : 0;
+        var qN = ch.questions ? ch.questions.length : 0;
+        var favCount = countFavoritesByChapter(i);
+        var favHtml = favCount > 0
+            ? '<div class="fav-count has-fav" data-chapter="' + i + '">⭐ 已收藏 ' + favCount + ' 题</div>'
+            : '<div class="fav-count" data-chapter="' + i + '"></div>';
+        html += '<li class="chapter-item" data-idx="' + i + '">'
+            + '<div class="order">第' + order + '章</div>'
+            + '<div class="name">' + ch.name + '</div>'
+            + '<div class="count">' + kpN + ' 知识点 · ' + qN + ' 题</div>'
+            + favHtml
+            + '</li>';
+    }
+    // 收藏夹入口
+    var totalFav = getTotalFavoritesCount();
+    html += '<li class="favorites-item" id="favoritesEntry" onclick="renderFavoritesPage();event.stopPropagation();return false;">'
+        + '<div class="fi-name">⭐ 收藏夹</div>'
+        + '<div class="fi-count">共 ' + totalFav + ' 题</div>'
+        + '</li>';
+    list.innerHTML = html;
+    
+    var items = list.querySelectorAll('.chapter-item');
+    for (var i = 0; i < items.length; i++) {
+        (function(idx){
+            items[idx].addEventListener('click', function(){
+                for (var j = 0; j < items.length; j++) {
+                    items[j].classList.remove('active');
+                }
+                items[idx].classList.add('active');
+                renderChapter(idx);
+            });
+        })(i);
+    }
+    
+    if (items.length > 0) items[0].click();
+}
+
+function renderChapter(idx){
+    var ch = KNOWLEDGE.chapters[idx];
+    var content = document.getElementById('content');
+    var order = ch.order || (idx + 1);
+    var html = '';
+    
+    html += '<h2 class="chapter-title">第' + order + '章 · ' + ch.name + '</h2>';
+    var kpN = ch.knowledge_points ? ch.knowledge_points.length : 0;
+    var qN = ch.questions ? ch.questions.length : 0;
+    html += '<div class="chapter-meta">' + kpN + ' 个知识点 · ' + qN + ' 道题目</div>';
+    
+    // 章节提纲
+    if (ch.outline && ch.outline.length > 0) {
+        html += '<div class="section"><h3 class="section-title">课程提纲</h3><ul class="outline-list">';
+        for (var i = 0; i < ch.outline.length; i++) {
+            html += '<li>' + ch.outline[i] + '</li>';
+        }
+        html += '</ul></div>';
+    }
+    
+    // 知识点卡片
+    if (ch.knowledge_points && ch.knowledge_points.length > 0) {
+        html += '<div class="section"><h3 class="section-title">知识点</h3><div class="kp-grid" id="kpGrid">';
+        for (var i = 0; i < ch.knowledge_points.length; i++) {
+            var kp = ch.knowledge_points[i];
+            var relatedN = kp.related_questions ? kp.related_questions.length : 0;
+            html += '<div class="kp-card" data-kp="' + i + '">'
+                + '<div class="kp-title">' + kp.title + '</div>'
+                + '<div class="kp-meta">关联 ' + relatedN + ' 道题目 · 点击查看详情</div>'
+                + '</div>';
+        }
+        html += '</div></div>';
+        html += '<div class="section" id="kpDetailSection" style="display:none"><h3 class="section-title">知识点详情</h3><div id="kpDetailContent"></div></div>';
+    }
+    
+    // 关联题目
+    if (ch.questions && ch.questions.length > 0) {
+        html += '<div class="section"><h3 class="section-title">关联题目（共 ' + ch.questions.length + ' 道）</h3>';
+        for (var i = 0; i < ch.questions.length; i++) {
+            html += renderQuestion(ch.questions[i], idx, i);
+        }
+        html += '</div>';
+    }
+    
+    content.innerHTML = html;
+    
+    // 知识点点击事件
+    var kpGrid = document.getElementById('kpGrid');
+    if (kpGrid) {
+        var cards = kpGrid.querySelectorAll('.kp-card');
+        for (var i = 0; i < cards.length; i++) {
+            (function(ki){
+                cards[ki].addEventListener('click', function(){
+                    renderKpDetail(ch, ki, idx);
+                });
+            })(i);
+        }
+    }
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderKpDetail(ch, ki, chapterIdx){
+    var kp = ch.knowledge_points[ki];
+    var section = document.getElementById('kpDetailSection');
+    var content = document.getElementById('kpDetailContent');
+    if (!section || !content) return;
+    
+    section.style.display = 'block';
+    var html = '<div class="kp-detail">'
+        + '<div class="kp-detail-title">' + kp.title + '</div>';
+    
+    if (kp.ppt_content) {
+        html += '<div class="kp-content-block"><h4>课件内容</h4><p>' + kp.ppt_content + '</p></div>';
+    }
+    
+    if (kp.related_questions && kp.related_questions.length > 0) {
+        html += '<div class="kp-content-block"><h4>关联题目（共 ' + kp.related_questions.length + ' 道）</h4></div>';
+        for (var i = 0; i < kp.related_questions.length; i++) {
+            var qn = kp.related_questions[i];
+            for (var j = 0; j < ch.questions.length; j++) {
+                if (ch.questions[j].question_number === qn) {
+                    html += renderQuestion(ch.questions[j], chapterIdx, j);
+                    break;
+                }
+            }
+        }
+    }
+    
+    html += '</div>';
+    content.innerHTML = html;
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderQuestion(q, chapterIdx, questionIdx){
+    var hasContext = (typeof chapterIdx !== 'undefined') && (typeof questionIdx !== 'undefined');
+    var cardAttr = hasContext
+        ? ' id="question-' + chapterIdx + '-' + questionIdx + '" class="question-card question-card-clickable" onclick="saveLearningRecord({type:\'question\',chapter_idx:' + chapterIdx + ',question_idx:' + questionIdx + '});updateContinueButton();"'
+        : ' class="question-card"';
+    var html = '<div' + cardAttr + '>'
+        + '<div class="question-header">'
+        + '<span class="q-num">第' + (q.question_number || '') + '题</span>'
+        + '<span class="q-type">' + (q.question_type || '题目') + '</span>'
+        + (hasContext ? renderFavButton(chapterIdx, questionIdx) : '')
+        + '</div>';
+    html += '<div class="question-text">' + (q.question || '') + '</div>';
+    
+    if (q.options && q.options.length > 0) {
+        var ca = (q.answer || '').toString().trim().toUpperCase();
+        html += '<ul class="options-list">';
+        for (var i = 0; i < q.options.length; i++) {
+            var opt = q.options[i];
+            var letter = (opt.label || '').toUpperCase();
+            var text = opt.text || '';
+            var isCorrect = letter === ca.charAt(0);
+            // 多选题：检查ca是否包含这个字母
+            if (!isCorrect && ca.length > 1) {
+                isCorrect = ca.indexOf(letter) >= 0;
+            }
+            html += '<li class="' + (isCorrect ? 'correct' : '') + '">'
+                + '<strong>' + letter + '.</strong> ' + text
+                + '</li>';
+        }
+        html += '</ul>';
+    }
+    
+    if (q.answer) {
+        html += '<div class="answer-box"><span class="label">正确答案：</span>' + q.answer + '</div>';
+    }
+
+    // 只显示考查知识点
+    html += '<div class="explanation-box"><strong>考查知识点：</strong>' + (q.knowledge_point || '') + '</div>';
+
+    html += '</div>';
+    return html;
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+    if (typeof KNOWLEDGE !== 'undefined') {
+        // === 临时验证：检查关键题目的选项 ===
+        var verifyQ = function(chapterIdx, qNum) {
+            var ch = KNOWLEDGE.chapters[chapterIdx];
+            var q = ch.questions[qNum - 1];
+            if (!q) return '题目不存在';
+            var result = '第' + (chapterIdx + 1) + '章 第' + qNum + '题: ' + (q.question || '').substring(0, 40);
+            if (q.options && q.options.length > 0) {
+                for (var i = 0; i < q.options.length; i++) {
+                    result += '\n  ' + q.options[i].label + ': ' + (q.options[i].text || '').substring(0, 80);
+                }
+            } else {
+                result += '\n  (无选项 - 可能是判断题)';
+            }
+            return result;
+        };
+        console.log('=== 选项验证 ===');
+        console.log(verifyQ(0, 46));
+        console.log(verifyQ(0, 54));
+        console.log(verifyQ(0, 82));
+        console.log(verifyQ(0, 85));
+        console.log(verifyQ(1, 5));
+        console.log(verifyQ(3, 39));
+        console.log('=== 验证结束 ===');
+        // === 临时验证结束 ===
+
+        renderChapterList();
+
+        // 绑定搜索按钮
+        var searchBtn = document.getElementById('searchBtn');
+        var searchInput = document.getElementById('searchInput');
+        if (searchBtn) {
+            searchBtn.addEventListener('click', doSearch);
+        }
+        if (searchInput) {
+            searchInput.addEventListener('keydown', function(e){
+                if (e.key === 'Enter' || e.keyCode === 13) {
+                    doSearch();
+                }
+            });
+        }
+
+        // 绑定继续学习按钮
+        var continueBtn = document.getElementById('continueBtn');
+        if (continueBtn) {
+            continueBtn.addEventListener('click', resumeLearning);
+            updateContinueButton();
+        }
+    } else {
+        document.getElementById('content').innerHTML = '<div class="loading">数据文件加载失败，请确保 data/knowledge_data.js 文件存在</div>';
+    }
+});
+</script>
+</body>
+</html>
